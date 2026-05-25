@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kioo Digital — Zanzibar Tour Guide Digital Skills Program</title>
+<style>
+  :root {
+    --ocean: #006d77;
+    --ocean-light: #83c5be;
+    --sand: #edf6f9;
+    --spice: #e29578;
+    --coral: #ffddd2;
+    --charcoal: #1a1a2e;
+    --text: #2b2d42;
+    --text-light: #8d99ae;
+    --white: #ffffff;
+    --success: #2a9d8f;
+    --warning: #e9c46a;
+    --shadow: rgba(0,0,0,0.08);
+    --radius: 12px;
+    --transition: all 0.3s ease;
+  }
+
+  [data-theme="dark"] {
+    --sand: #1a1a2e;
+    --white: #16213e;
+    --text: #edf6f9;
+    --text-light: #a0a0a0;
+    --charcoal: #0f3460;
+    --shadow: rgba(0,0,0,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--sand);
+    color: var(--text);
+    line-height: 1.6;
+    transition: var(--transition);
+  }
+
+  /* Header & Progress */
+  .top-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: var(--white);
+    box-shadow: 0 2px 20px var(--shadow);
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-weight: 700; font-size: 1.1rem;
+    color: var(--ocean);
+  }
+  .brand-icon {
+    width: 36px; height: 36px; background: var(--ocean);
+    border-radius: 50%; display: grid; place-items: center;
+    color: white; font-size: 1.2rem;
+  }
+  .progress-wrap {
+    flex: 1; min-width: 200px; max-width: 400px;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .progress-bar {
+    flex: 1; height: 8px; background: var(--coral);
+    border-radius: 4px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: var(--ocean);
+    width: 0%; transition: width 0.6s ease;
+    border-radius: 4px;
+  }
+  .progress-text {
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--ocean); min-width: 40px;
+  }
+  .theme-toggle {
+    background: none; border: 2px solid var(--ocean-light);
+    color: var(--ocean); padding: 0.4rem 0.8rem;
+    border-radius: 20px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 600;
+    transition: var(--transition);
+  }
+  .theme-toggle:hover {
+    background: var(--ocean); color: white;
+  }
+
+  /* Hero */
+  .hero {
+    margin-top: 70px;
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--charcoal) 100%);
+    color: white; padding: 3rem 1rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--spice) 0%, transparent 70%);
+    opacity: 0.15; pointer-events: none;
+  }
+  .hero h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800; margin-bottom: 0.5rem;
+    position: relative;
+  }
+  .hero .subtitle {
+    font-size: 1.1rem; opacity: 0.9;
+    max-width: 600px; margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .hero .badge-row {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 0.5rem;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 0.4rem 1rem; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem; max-width: 700px; margin: 2rem auto 0;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    padding: 1rem;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-number { font-size: 1.5rem; font-weight: 800; }
+  .stat-label { font-size: 0.75rem; opacity: 0.8; }
+
+  /* Container */
+  .container {
+    max-width: 900px; margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  /* Intro Card */
+  .intro-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    border-left: 5px solid var(--spice);
+  }
+  .intro-card h2 {
+    color: var(--ocean); font-size: 1.4rem;
+    margin-bottom: 0.75rem; display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .intro-card p { color: var(--text-light); margin-bottom: 0.75rem; }
+  .alignment-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem; margin-top: 1rem;
+  }
+  .align-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 1rem; background: var(--sand);
+    border-radius: 8px;
+  }
+  .align-icon {
+    width: 40px; height: 40px; min-width: 40px;
+    background: var(--ocean); color: white;
+    border-radius: 8px; display: grid; place-items: center;
+    font-size: 1.2rem;
+  }
+  .align-item div strong { display: block; color: var(--ocean); font-size: 0.9rem; }
+  .align-item div span { font-size: 0.85rem; color: var(--text-light); }
+
+  /* Module Cards */
+  .module {
+    background: var(--white);
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+  }
+  .module:hover { transform: translateY(-2px); }
+  .module-header {
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    display: flex; align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid transparent;
+    transition: var(--transition);
+    position: relative;
+  }
+  .module-header::before {
+    content: attr(data-num);
+    position: absolute; left: -12px; top: 50%;
+    transform: translateY(-50%);
+    width: 28px; height: 28px;
+    background: var(--ocean-light);
+    color: var(--ocean); border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: 0.8rem; font-weight: 700;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .module:hover .module-header::before { opacity: 1; }
+  .module-title-wrap { flex: 1; }
+  .module-title {
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--ocean); display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .module-meta {
+    font-size: 0.8rem; color: var(--text-light);
+    margin-top: 0.25rem;
+  }
+  .module-status {
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .status-badge {
+    padding: 0.3rem 0.8rem; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600;
+    background: var(--coral); color: var(--ocean);
+  }
+  .status-badge.completed {
+    background: var(--success); color: white;
+  }
+  .chevron {
+    width: 28px; height: 28px;
+    border-radius: 50%; background: var(--sand);
+    display: grid; place-items: center;
+    transition: var(--transition);
+    font-size: 1.2rem; color: var(--ocean);
+  }
+  .module.open .chevron { transform: rotate(180deg); }
+  .module.open .module-header {
+    border-bottom-color: var(--coral);
+  }
+
+  .module-body {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .module.open .module-body {
+    max-height: 5000px;
+  }
+  .module-content {
+    padding: 1.5rem;
+  }
+
+  /* Lesson Blocks */
+  .lesson {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px dashed var(--coral);
+  }
+  .lesson:last-child {
+    border-bottom: none; margin-bottom: 0; padding-bottom: 0;
+  }
+  .lesson h3 {
+    font-size: 1.05rem; color: var(--charcoal);
+    margin-bottom: 0.75rem; display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .lesson h3 .icon { font-size: 1.3rem; }
+  .lesson p, .lesson li {
+    font-size: 0.95rem; color: var(--text-light);
+    margin-bottom: 0.5rem;
+  }
+  .lesson ul { padding-left: 1.2rem; }
+  .lesson li { margin-bottom: 0.4rem; }
+
+  /* Highlight Box */
+  .zanzibar-box {
+    background: linear-gradient(135deg, #fff8f0 0%, #fff0e6 100%);
+    border-left: 4px solid var(--spice);
+    padding: 1rem 1.25rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  [data-theme="dark"] .zanzibar-box {
+    background: linear-gradient(135deg, #2a1f1a 0%, #1f1510 100%);
+  }
+  .zanzibar-box strong {
+    color: var(--spice); display: block; margin-bottom: 0.3rem;
+    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .zanzibar-box p { font-size: 0.9rem !important; margin-bottom: 0 !important; }
+
+  /* Exercise Box */
+  .exercise {
+    background: var(--sand);
+    border-radius: 8px; padding: 1.25rem;
+    margin-top: 1rem;
+  }
+  .exercise-header {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 700; color: var(--ocean);
+    margin-bottom: 0.75rem; font-size: 0.95rem;
+  }
+  .exercise ol { padding-left: 1.2rem; }
+  .exercise li { margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--text-light); }
+
+  /* Quiz */
+  .quiz {
+    margin-top: 1.5rem; padding-top: 1.5rem;
+    border-top: 2px solid var(--ocean-light);
+  }
+  .quiz h4 {
+    font-size: 1rem; color: var(--ocean);
+    margin-bottom: 1rem; display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .quiz-option {
+    display: block; width: 100%; text-align: left;
+    padding: 0.9rem 1rem; margin-bottom: 0.5rem;
+    background: var(--sand); border: 2px solid transparent;
+    border-radius: 8px; cursor: pointer;
+    font-size: 0.9rem; color: var(--text);
+    transition: var(--transition);
+  }
+  .quiz-option:hover {
+    border-color: var(--ocean-light);
+    background: white;
+  }
+  .quiz-option.correct {
+    border-color: var(--success); background: #e8f5f2;
+    color: var(--success); font-weight: 600;
+  }
+  .quiz-option.wrong {
+    border-color: #e76f51; background: #fdf2f0;
+    color: #e76f51;
+  }
+  .quiz-feedback {
+    margin-top: 0.75rem; padding: 0.75rem 1rem;
+    border-radius: 8px; font-size: 0.9rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct {
+    background: #e8f5f2; color: var(--success);
+    border-left: 4px solid var(--success);
+  }
+  .quiz-feedback.wrong {
+    background: #fdf2f0; color: #e76f51;
+    border-left: 4px solid #e76f51;
+  }
+
+  /* Complete Button */
+  .complete-btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 1.5rem; padding: 0.75rem 1.5rem;
+    background: var(--ocean); color: white;
+    border: none; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; transition: var(--transition);
+  }
+  .complete-btn:hover {
+    background: var(--charcoal); transform: translateY(-1px);
+  }
+  .complete-btn.completed {
+    background: var(--success); pointer-events: none;
+  }
+  .complete-btn.completed::after {
+    content: " ✓";
+  }
+
+  /* Certificate Section */
+  .certificate-section {
+    background: linear-gradient(135deg, var(--ocean) 0%, var(--charcoal) 100%);
+    color: white; border-radius: var(--radius);
+    padding: 3rem 2rem; text-align: center;
+    margin-top: 2rem; display: none;
+    position: relative; overflow: hidden;
+  }
+  .certificate-section.show { display: block; }
+  .certificate-section::before {
+    content: "🏆"; font-size: 8rem;
+    position: absolute; top: -20px; right: -20px;
+    opacity: 0.05;
+  }
+  .certificate-section h2 {
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+  .certificate-section p { opacity: 0.9; max-width: 500px; margin: 0 auto 1.5rem; }
+  .cert-btn {
+    display: inline-block; padding: 1rem 2rem;
+    background: white; color: var(--ocean);
+    border-radius: 8px; font-weight: 700;
+    text-decoration: none; transition: var(--transition);
+  }
+  .cert-btn:hover { transform: scale(1.05); }
+
+  /* Footer */
+  .footer {
+    background: var(--charcoal);
+    color: white; padding: 2rem 1rem;
+    margin-top: 3rem; text-align: center;
+  }
+  .footer p { font-size: 0.85rem; opacity: 0.7; margin-bottom: 0.5rem; }
+  .footer .partners {
+    display: flex; flex-wrap: wrap;
+    justify-content: center; gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .footer .partner {
+    font-size: 0.8rem; opacity: 0.6;
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.3rem 0.8rem; border-radius: 4px;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .top-bar { padding: 0.5rem; }
+    .brand { font-size: 0.95rem; }
+    .brand-icon { width: 30px; height: 30px; font-size: 1rem; }
+    .progress-wrap { min-width: 140px; }
+    .hero { padding: 2rem 1rem; }
+    .module-header { padding: 1rem; }
+    .module-content { padding: 1rem; }
+    .alignment-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Utility */
+  .hidden { display: none; }
+  .fade-in { animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .swahili {
+    font-style: italic; color: var(--spice);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body data-theme="light">
+
+<!-- Fixed Header -->
+<div class="top-bar">
+  <div class="brand">
+    <div class="brand-icon">🪞</div>
+    <span>Kioo Digital</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <span class="progress-text" id="progressText">0%</span>
+  </div>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙 Dark</button>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Kioo Digital</h1>
+  <p class="subtitle">
+    <span class="swahili">Mwongozo wako, Brand yako</span> — 
+    A free digital skills program for Zanzibar-certified tour guides, 
+    aligned with Ministry of Tourism and Heritage & Zanzibar Commission for Tourism standards.
+  </p>
+  <div class="badge-row">
+    <span class="badge">🇿🇿 Zanzibar Focused</span>
+    <span class="badge">📱 Mobile-First</span>
+    <span class="badge">🎓 VTA/ZCT Aligned</span>
+    <span class="badge">💯 Free Forever</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">7</div>
+      <div class="stat-label">Core Modules</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">50+</div>
+      <div class="stat-label">Practical Lessons</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Offline Capable</div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- Introduction -->
+  <div class="intro-card">
+    <h2>🎯 Why This Program Exists</h2>
+    <p>
+      Zanzibar's Tourism Policy recognizes that <strong>"the wide spread application of IT poses a threat to local suppliers"</strong> 
+      unless Zanzibaris master digital tools themselves. While colleges like ZOI teach excellent guiding fundamentals 
+      (history, flora/fauna, customer care), the digital layer—branding, direct booking, digital payments, and online ethics—
+      remains a gap that leaves certified guides dependent on foreign platforms and middlemen.
+    </p>
+    <p>
+      <strong>Kioo Digital</strong> bridges this gap. It is not a replacement for VTA/ZCT certification. 
+      It is a <em>digital competency overlay</em> that helps licensed guides protect their income, 
+      reduce leakage, and meet the Ministry's 2026 digital transformation targets—including the new 
+      <strong>Digital Cashless and Tourism System</strong> and smart visitor data platforms.
+    </p>
+
+    <div class="alignment-grid">
+      <div class="align-item">
+        <div class="align-icon">🏛️</div>
+        <div>
+          <strong>Ministry of Tourism & Heritage</strong>
+          <span>Aligns with digital promotion platforms, online licensing, and eco-certification capacity building for small enterprises.</span>
+        </div>
+      </div>
+      <div class="align-item">
+        <div class="align-icon">📋</div>
+        <div>
+          <strong>Zanzibar Commission for Tourism (ZCT)</strong>
+          <span>Supports ZCT standards on guide licensing, performance monitoring, and code of conduct in digital spaces.</span>
+        </div>
+      </div>
+      <div class="align-item">
+        <div class="align-icon">⚖️</div>
+        <div>
+          <strong>Tourism Act 2008</strong>
+          <span>Reinforces guide obligations: approved routes, annual checks, politeness, and compliance—now extended to digital behavior.</span>
+        </div>
+      </div>
+      <div class="align-item">
+        <div class="align-icon">🌍</div>
+        <div>
+          <strong>Zanzibar Tourism Policy</strong>
+          <span>Addresses "minimizing leakage" by helping guides sell directly, and "reducing seasonality" through digital marketing.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div class="module" id="mod1" data-num="1">
+    <div class="module-header" onclick="toggleModule(1)">
+      <div class="module-title-wrap">
+        <div class="module-title">🪪 Digital Identity & Personal Branding</div>
+        <div class="module-meta">Module 1 • 7 Lessons • ~45 mins • ZCT Licensing Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status1">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">📌</span> Lesson 1.1: Your License Is Your Digital Foundation</h3>
+          <p>
+            Under the <strong>Tourism Act 2008</strong>, every registered guide must possess and display an identity card. 
+            In the digital era, this means your <em>online profile</em> must show your ZCT/VTA credentials clearly.
+          </p>
+          <ul>
+            <li>Display your VTA Tour Guide Certificate number in your bio</li>
+            <li>Use your real name (or registered guide name) consistently across WhatsApp, Instagram, and Facebook</li>
+            <li>Upload a clear photo of your guide ID (with sensitive details blurred) as a "Trust Badge"</li>
+            <li>Link to official ZCT resources to verify your status</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Zanzibar Context</strong>
+            <p>Tourists arriving from Europe, China, and the GCC increasingly check guide credentials before booking. A guide with a visible ZCT number converts 3x more direct inquiries than one without.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🎯</span> Lesson 1.2: Niche Positioning — Be Specific, Not Generic</h3>
+          <p>ZOI teaches general guiding. The digital market rewards <strong>specialists</strong>. Your niche should reflect Zanzibar's actual attractions:</p>
+          <ul>
+            <li><strong>Spice Route Historian</strong> — Deep knowledge of clove, nutmeg, and cinnamon trade routes</li>
+            <li><strong>Jozani Forest Eco-Guide</strong> — Red colobus monkey behavior, mangrove ecosystems</li>
+            <li><strong>Stone Town Heritage Walker</strong> — Arab, Portuguese, Omani, British architectural layers</li>
+            <li><strong>Marine Conservation Guide</strong> — Mnemba Atoll, coral restoration, dolphin ethics</li>
+            <li><strong>Cultural Festival Specialist</strong> — Mwaka Kogwa, Sauti za Busara, ZIFF</li>
+          </ul>
+          <p>Your niche becomes your <em>hashtag strategy</em> and your <em>search keyword</em>.</p>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📱</span> Lesson 1.3: WhatsApp Business Profile Setup</h3>
+          <p>WhatsApp is the #1 booking channel in Zanzibar. Set up <strong>WhatsApp Business</strong> (free) correctly:</p>
+          <ul>
+            <li><strong>Business Name:</strong> Your registered guide name + niche (e.g., "Juma — Stone Town Heritage Guide")</li>
+            <li><strong>Category:</strong> Tour Guide / Travel & Transportation</li>
+            <li><strong>Description:</strong> 130 characters max. Include: niche, languages (English/Swahili/French), ZCT license mention, years of experience</li>
+            <li><strong>Address:</strong> Link to Stone Town, Nungwi, or Jambiani—be honest about your base</li>
+            <li><strong>Hours:</strong> Set realistic response times (e.g., "Replies within 2 hours, 7 AM–9 PM EAT")</li>
+            <li><strong>Catalog:</strong> Create 3–5 simple tour packages with prices (see Module 3)</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📸</span> Lesson 1.4: Instagram & Facebook for Guides</h3>
+          <p>International tourists discover Zanzibar guides via Instagram Reels and TikTok before they arrive.</p>
+          <ul>
+            <li><strong>Handle:</strong> Keep it simple: @yourname_zanzibar or @zanzibar_yourniche</li>
+            <li><strong>Bio formula:</strong> Niche + Flag 🇹🇿 + Languages + "DM for bookings" + WhatsApp link</li>
+            <li><strong>Highlights:</strong> Create "Reviews," "Tours," "Spices," "Stone Town" story highlights</li>
+            <li><strong>Content ratio:</strong> 60% educational (what tourists learn), 30% behind-the-scenes (you guiding), 10% personal (builds trust)</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Ministry Alignment</strong>
+            <p>The Ministry's 2024–2025 strategy emphasizes "developing the Tourist product image" and "advanced marketing tools such as websites, Internet and e-mailing." Your Instagram is your free website.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🗺️</span> Lesson 1.5: Google Business Profile — Be Findable</h3>
+          <p>When tourists search "tour guide Zanzibar" or "Spice tour Jozani," Google Business Profile determines who appears.</p>
+          <ul>
+            <li>Claim your profile at google.com/business (free)</li>
+            <li>Use your registered business name or "[Your Name] Zanzibar Tours"</li>
+            <li>Upload 10+ photos: you in uniform, Stone Town alleys, Spice farm, Jozani monkeys, happy tourists (with consent)</li>
+            <li>Add services: "Stone Town Walking Tour — $25/person," "Spice Farm & Jozani — $45/person"</li>
+            <li>Post weekly updates about availability, new tours, or seasonal events</li>
+            <li>Respond to ALL reviews within 24 hours</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">✍️</span> Lesson 1.6: Writing Your Digital Bio — Templates</h3>
+          <p>Copy and adapt these templates:</p>
+          <div class="zanzibar-box">
+            <strong>Template A: Heritage Specialist</strong>
+            <p>"Licensed ZCT Tour Guide | Stone Town Heritage Walker | 5+ years sharing Zanzibar's Arab, Omani & British history | English, Swahili & basic French | DM or WhatsApp +255 XXX XXX XXX for bookings 🇹🇿"</p>
+          </div>
+          <div class="zanzibar-box">
+            <strong>Template B: Eco-Guide</strong>
+            <p>"VTA Certified Eco-Tour Guide | Jozani Forest & Mnemba Atoll Specialist | Coral restoration educator | Let's explore Zanzibar responsibly 🌿 | Book via WhatsApp +255 XXX XXX XXX"</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🎨</span> Lesson 1.7: Visual Identity on a Budget</h3>
+          <p>You do not need a designer. Use your smartphone and free tools:</p>
+          <ul>
+            <li><strong>Canva (free):</strong> Create a simple logo using Zanzibar colors—ocean blue (#006d77), spice gold (#e29578), coral sand (#ffddd2)</li>
+            <li><strong>Uniform consistency:</strong> Wear the same color shirt or kanzu in all photos for brand recognition</li>
+            <li><strong>Photo rule:</strong> Every post must show either Zanzibar (place) or you (person). No generic stock photos.</li>
+            <li><strong>Watermark:</strong> Subtly add "@yourhandle" to bottom corner of content photos</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Build Your Digital ID</div>
+          <ol>
+            <li>Set up WhatsApp Business with your ZCT license mentioned in the description</li>
+            <li>Write a 130-character bio using the template above</li>
+            <li>Take 5 photos: one portrait, one at your "home base" attraction, one showing a tour in action, one detail shot (spice, door, monkey), one testimonial moment</li>
+            <li>Post one photo to Instagram with 5 relevant hashtags (e.g., #zanzibarguide #stonetown #spicefarm #jozani #zanzibartourism)</li>
+            <li>Claim or update your Google Business Profile</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz1">
+          <h4>🧠 Knowledge Check: Module 1</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 1)">A. Use a fake name to sound more international</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 1)">B. Display your VTA/ZCT license number and real name</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 1)">C. Copy a famous guide's bio to get more followers</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 1)">D. Avoid mentioning your license to seem informal</button>
+          <div class="quiz-feedback" id="feedback1"></div>
+        </div>
+
+        <button class="complete-btn" id="btn1" onclick="completeModule(1)">Mark Module 1 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 2 -->
+  <div class="module" id="mod2" data-num="2">
+    <div class="module-header" onclick="toggleModule(2)">
+      <div class="module-title-wrap">
+        <div class="module-title">📸 Visual Storytelling & Content Creation</div>
+        <div class="module-meta">Module 2 • 8 Lessons • ~60 mins • Ministry Brand Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status2">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">📱</span> Lesson 2.1: The Smartphone Content Kit</h3>
+          <p>You do not need a DSLR. A mid-range Android phone (common in Zanzibar) is enough if you master these basics:</p>
+          <ul>
+            <li><strong>Clean the lens:</strong> Zanzibar's humidity and dust blur photos—wipe before every shoot</li>
+            <li><strong>Grid lines:</strong> Turn on 3x3 grid in camera settings. Place subjects at intersection points (rule of thirds)</li>
+            <li><strong>Lighting:</strong> Shoot between 7–9 AM and 4–6 PM (golden hour). Avoid midday sun at the beach—it washes out colors</li>
+            <li><strong>Stabilization:</strong> Rest your elbows on a spice barrel, stone wall, or tree trunk to reduce shake</li>
+            <li><strong>Storage:</strong> Use SD cards or free Google Photos backup. Compress videos before posting</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🎬</span> Lesson 2.2: Shooting 30-Second Reels That Convert</h3>
+          <p>Tourists in Berlin, Dubai, or Shanghai book based on 30-second videos. Structure every Reel/TikTok like this:</p>
+          <ul>
+            <li><strong>0–3 seconds (Hook):</strong> Show the most surprising moment first—clove buds being harvested, a red colobus leaping, a hidden Stone Town door</li>
+            <li><strong>3–20 seconds (Story):</strong> Walk through the experience. Film yourself explaining ONE fact. Example: "This door has a chain pattern—Arab merchants used it to show they traded slaves."</li>
+            <li><strong>20–25 seconds (Proof):</strong> Show tourist reactions, smiles, or "wow" moments</li>
+            <li><strong>25–30 seconds (Call to Action):</strong> "DM me to walk this route tomorrow. Only 6 spots."</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Ministry Alignment</strong>
+            <p>The Ministry's "Zanzibar Experience" brand emphasizes "original, safe and attractive" imagery. Your content should project cultural authenticity, not exotic stereotypes. Focus on heritage explanation, not poverty tourism.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🌿</span> Lesson 2.3: Content Themes by Zanzibar Attraction</h3>
+          <p>Plan content around these Zanzibar-specific themes to align with the Ministry's product diversification goals:</p>
+          <ul>
+            <li><strong>Spice Farms (Unguja & Pemba):</strong> Harvest seasons, medicinal uses, smell tests, cooking demos</li>
+            <li><strong>Stone Town Heritage:</strong> Door carvings, balcony designs, Freddie Mercury House, Anglican Cathedral, Slave Market memorial</li>
+            <li><strong>Jozani-Chwaka Bay:</strong> Red colobus behavior, boardwalk ecology, mangrove roots, crab species</li>
+            <li><strong>Marine Areas:</strong> Mnemba snorkeling, dhow sailing, seaweed farming (women-led), dolphin watching ethics</li>
+            <li><strong>Cultural Events:</strong> Mwaka Kogwa fire rituals, ZIFF film screenings, Sauti za Busara rehearsals</li>
+            <li><strong>Local Food:</strong> Forodhani night market, Zanzibar pizza making, pilau cooking, sugarcane juice pressing</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🎭</span> Lesson 2.4: Cultural Sensitivity in Photography & Video</h3>
+          <p>The Ministry's <strong>code of conduct for visitor behavior</strong> extends to what you post online. Violating cultural boundaries can get you deregistered under the Tourism Act.</p>
+          <ul>
+            <li><strong>Religious sites:</strong> Never film inside mosques during prayer. Ask permission before filming at the Anglican Cathedral during service</li>
+            <li><strong>Mwaka Kogwa & sacred rituals:</strong> Some moments are for participants only. Ask village elders what can be filmed</li>
+            <li><strong>Children:</strong> Do not post close-ups of children without guardian consent. This is sensitive in Zanzibar</li>
+            <li><strong>Seaweed farmers:</strong> Women in Pemba and Jambiani work hard. Film their skill, not as a "poverty" backdrop</li>
+            <li><strong>Tourists:</strong> Always ask "May I post this?" before sharing photos with tourists. Some cultures prohibit it</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Legal Note</strong>
+            <p>Under the Tourism Act 2008, the Director may reprimand, suspend, or deregister a guide who contravenes regulations. Digital misconduct—including inappropriate content that damages Zanzibar's image—falls under this.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">✂️</span> Lesson 2.5: Editing on Your Phone — CapCut & InShot</h3>
+          <p>Both apps are free and work offline after download:</p>
+          <ul>
+            <li><strong>CapCut:</strong> Best for Reels/TikTok. Use "Auto Caption" for English subtitles (helps international audiences)</li>
+            <li><strong>InShot:</strong> Best for photo collages and longer videos. Add text overlays for spice names, historical dates, or prices</li>
+            <li><strong>Music:</strong> Use CapCut's "Zanzibar" or "Tanzania" sound collections, or traditional Taarab instrumentals (copyright-free)</li>
+            <li><strong>Color grading:</strong> Boost saturation slightly for spices and ocean. Keep Stone Town footage warm (orange/brown tones)</li>
+            <li><strong>Export settings:</strong> 1080p, 30fps, 8–15 MB per minute. Lower quality uploads faster on 3G networks common in rural Unguja</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🏷️</span> Lesson 2.6: Hashtags & Captions That Reach Tourists</h3>
+          <p>Hashtag strategy determines whether a tourist in Munich or Mumbai finds you:</p>
+          <ul>
+            <li><strong>Location tags (always use):</strong> #zanzibar #stonetown #nungwi #jozani #mnemba #pemba</li>
+            <li><strong>Niche tags:</strong> #zanzibarguide #spicetour #redcolobus #heritagewalk #dhowcruise</li>
+            <li><strong>Audience tags:</strong> #travelafrica #eastafricatravel #solotravel #backpackingafrica #honeymoonzanzibar</li>
+            <li><strong>Seasonal tags:</strong> #zanzibar2026 #zanzibarsummer #sautizabusara #ziff2026</li>
+          </ul>
+          <p><strong>Caption formula:</strong> One sentence of curiosity → One fact → One question → Call to action.</p>
+          <div class="zanzibar-box">
+            <strong>Example Caption</strong>
+            <p>"This door in Stone Town has a lotus flower carved above it. In Omani culture, the lotus meant purity—but here, it also signaled that the merchant traded in cloves. Can you spot the clove bud hidden in the carving? 🔍 DM me for a heritage walk that reveals these secrets. 🇹🇿"</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📅</span> Lesson 2.7: Batch Content Strategy</h3>
+          <p>Internet is unpredictable in Zanzibar. Batch-create content when Wi-Fi is strong:</p>
+          <ul>
+            <li><strong>Monday (planning):</strong> Write 5 captions, research 3 historical facts, check spice harvest calendar</li>
+            <li><strong>Tuesday (shooting):</strong> Film 5 short clips at one location (e.g., Spice Farm in Mchangani)</li>
+            <li><strong>Wednesday (editing):</strong> Edit all 5 clips offline using CapCut</li>
+            <li><strong>Thursday (scheduling):</strong> Use Meta Business Suite (free) to schedule Instagram/Facebook posts for the week</li>
+            <li><strong>Friday–Sunday (engaging):</strong> Reply to DMs and comments. Engagement matters more than posting daily.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🤝</span> Lesson 2.8: Collaborating with Hotels & DMCs Digitally</h3>
+          <p>The Ministry encourages "market linkages between local producers and hotel owners." Digital collaboration helps:</p>
+          <ul>
+            <li>Create a simple 1-page PDF portfolio of your tours to email to hotel concierges</li>
+            <li>Tag hotels in your content (e.g., "Starting today's spice tour from @hotelname Zanzibar")</li>
+            <li>Offer hotels a 10% commission for referrals—documented via WhatsApp, not formal contracts</li>
+            <li>Join ZATI (Zanzibar Association of Tourism Investors) WhatsApp groups for guide opportunities</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Create Your First Content Batch</div>
+          <ol>
+            <li>Choose ONE attraction you know best (Spice Farm, Stone Town, or Jozani)</li>
+            <li>Film 3 vertical clips (15–30 seconds each) using the hook-story-proof-CTA structure</li>
+            <li>Edit one clip with subtitles and a Zanzibar-appropriate sound</li>
+            <li>Write a caption using the formula above with at least 8 hashtags</li>
+            <li>Post it and respond to every comment within 2 hours</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz2">
+          <h4>🧠 Knowledge Check: Module 2</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 2)">A. Film inside a mosque during Friday prayer to show "authentic culture"</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 2)">B. Ask village elders before filming sacred rituals like Mwaka Kogwa</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 2)">C. Post close-ups of children without asking parents to gain sympathy</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 2)">D. Use generic African music instead of Taarab or local sounds</button>
+          <div class="quiz-feedback" id="feedback2"></div>
+        </div>
+
+        <button class="complete-btn" id="btn2" onclick="completeModule(2)">Mark Module 2 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 3 -->
+  <div class="module" id="mod3" data-num="3">
+    <div class="module-header" onclick="toggleModule(3)">
+      <div class="module-title-wrap">
+        <div class="module-title">💳 Direct Booking & Digital Payments</div>
+        <div class="module-meta">Module 3 • 7 Lessons • ~50 mins • Digital Cashless System Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status3">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">📋</span> Lesson 3.1: The Direct Booking Funnel</h3>
+          <p>Most Zanzibar guides lose 40–60% of potential income to foreign booking platforms and hotel concierges. A direct booking funnel keeps revenue local:</p>
+          <ul>
+            <li><strong>Discovery:</strong> Instagram Reel / Google Search / Word of mouth → WhatsApp DM</li>
+            <li><strong>Trust:</strong> Send your ZCT license photo, 3 recent reviews, and a 30-second personalized video greeting</li>
+            <li><strong>Proposal:</strong> Share a clear itinerary with times, inclusions, exclusions, and total price in USD and TZS</li>
+            <li><strong>Deposit:</strong> Collect 30–50% via mobile money to confirm the booking</li>
+            <li><strong>Confirmation:</strong> Send a digital receipt with date, time, meeting point, and your contact</li>
+            <li><strong>Delivery:</strong> Guide the tour, take photos (with consent), ask for a review</li>
+            <li><strong>Follow-up:</strong> Share photos via WhatsApp 2 hours after the tour. Ask for a Google review.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📦</span> Lesson 3.2: WhatsApp Catalog & Linktree Setup</h3>
+          <p>Create a <strong>WhatsApp Business Catalog</strong> with 3–5 packages:</p>
+          <ul>
+            <li><strong>Stone Town Heritage Walk (2 hours):</strong> $25/person. Includes: Freddie Mercury House, Slave Market, Sultan's Palace, Forodhani Gardens. Min 2 people.</li>
+            <li><strong>Spice Farm & Jozani Combo (4 hours):</strong> $45/person. Includes: transport, spice tasting, red colobus viewing, mangrove walk. Min 2 people.</li>
+            <li><strong>Prison Island & Stone Town (3 hours):</strong> $35/person. Includes: boat, giant tortoises, snorkeling gear, historical briefing.</li>
+          </ul>
+          <p>For Instagram bio, use <strong>Linktree</strong> (free) to link:</p>
+          <ul>
+            <li>WhatsApp Business direct chat</li>
+            <li>Google Business Profile reviews</li>
+            <li>Simple PDF itinerary download</li>
+            <li>Your best Instagram Reel</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">💰</span> Lesson 3.3: Mobile Money & Digital Payments</h3>
+          <p>Zanzibar's new <strong>Digital Cashless and Tourism System</strong> (launched May 2026) proves that digital payments are now official policy. As a guide, you must accept digital payments:</p>
+          <ul>
+            <li><strong>M-Pesa:</strong> Most popular with mainland Tanzanian tourists and some international visitors. Use your registered SIM.</li>
+            <li><strong>Tigo Pesa:</strong> Strong in Zanzibar. Good for local bookings and small deposits.</li>
+            <li><strong>NMB QR Pay by Link:</strong> The Ministry-endorsed system. Generate a payment link for each booking. Tourists scan and pay by card or mobile money.</li>
+            <li><strong>Bank transfer:</strong> Accept for large group bookings (corporate tours, cruise ship groups). Share your NBC, CRDB, or NMB account details.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Revenue Protection Tip</strong>
+            <p>Always send a confirmation message immediately after receiving payment: "Asante [Name]. I have received TZS [Amount] / USD [Amount] as deposit for [Tour Name] on [Date]. Meeting point: [Location] at [Time]. Your guide: [Your Name], License #[Number]."</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📄</span> Lesson 3.4: Digital Itineraries & Receipts</h3>
+          <p>Professional documentation builds trust and protects you from disputes:</p>
+          <ul>
+            <li><strong>Itinerary template (send via WhatsApp PDF):</strong> Tour name, date, start time, duration, meeting point GPS pin, what's included, what's not included, cancellation policy, emergency contact</li>
+            <li><strong>Receipt template:</strong> Guide name and license number, tourist name, tour name and date, amount paid, balance due (if any), payment method, guide signature (digital or photo of signed copy)</li>
+            <li><strong>Free tools:</strong> Microsoft Word mobile app (save as PDF), Google Docs offline, or simple notes apps</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🗓️</span> Lesson 3.5: Calendar Management to Prevent Double-Booking</h3>
+          <p>Double-booking is the #1 complaint against freelance guides. Use these free methods:</p>
+          <ul>
+            <li><strong>Google Calendar:</strong> Block tour dates immediately when booked. Set 2 reminders: 24 hours before and 2 hours before</li>
+            <li><strong>WhatsApp Labels:</strong> Label chats as "BOOKED — [Date]", "PENDING PAYMENT", "COMPLETED", "FOLLOW UP"</li>
+            <li><strong>Simple notebook backup:</strong> Keep a paper log as backup. Power outages and phone failures happen.</li>
+            <li><strong>Availability posts:</strong> Post to Instagram/WhatsApp status every Sunday: "Available this week: Mon, Wed, Fri, Sun. Booked: Tue, Thu, Sat."</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🤝</span> Lesson 3.6: Handling Cancellations & Refunds Professionally</h3>
+          <p>The Zanzibar Tourism Policy emphasizes "excellent customer service" and "handling complaints." Digital communication makes this faster:</p>
+          <ul>
+            <li>Set a clear cancellation policy in your catalog: "Full refund if cancelled 48+ hours before. 50% refund 24–48 hours. No refund within 24 hours."</li>
+            <li>If YOU cancel (illness, emergency), offer rescheduling first, then full refund. Send a voice note to explain—tone matters.</li>
+            <li>Document all refund agreements in WhatsApp chat (it is legal evidence in Zanzibar if needed)</li>
+            <li>For no-shows: Wait 30 minutes, send a polite follow-up message, offer to reschedule. Screenshot the conversation.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📊</span> Lesson 3.7: Tracking Your Income (Reducing Leakage)</h3>
+          <p>The Ministry's policy explicitly targets <strong>"minimizing leakage"</strong>—keeping tourism revenue in Zanzibar. As a guide, track your finances to prove your contribution:</p>
+          <ul>
+            <li>Use a simple spreadsheet (Google Sheets offline) to log: Date, Tourist nationality, Tour type, Amount charged, Payment method, Expenses (fuel, food, park fees), Net income</li>
+            <li>Monthly review: Which tour type earns most? Which nationality pays fastest? Which platform (Instagram, Google, hotel referral) brings most bookings?</li>
+            <li>This data helps you negotiate with hotels and proves your value to ZCT during license renewal</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Build Your Booking System</div>
+          <ol>
+            <li>Create 3 tour packages in WhatsApp Business Catalog with clear prices</li>
+            <li>Set up a Linktree with 4 links: WhatsApp chat, reviews, sample itinerary PDF, best Reel</li>
+            <li>Write a payment confirmation message template and save it in WhatsApp "Quick Replies"</li>
+            <li>Create a simple Google Calendar and block next week's availability</li>
+            <li>Practice generating one NMB QR Pay link (or M-Pesa "Request Money") for a mock TZS 50,000 deposit</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz3">
+          <h4>🧠 Knowledge Check: Module 3</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 3)">A. Only accept cash to avoid mobile money fees</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 3)">B. Use M-Pesa, Tigo Pesa, and NMB QR Pay to align with the Digital Cashless System</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 3)">C. Send itineraries verbally via voice note only</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 3)">D. Book multiple tourists for the same time slot to maximize income</button>
+          <div class="quiz-feedback" id="feedback3"></div>
+        </div>
+
+        <button class="complete-btn" id="btn3" onclick="completeModule(3)">Mark Module 3 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 4 -->
+  <div class="module" id="mod4" data-num="4">
+    <div class="module-header" onclick="toggleModule(4)">
+      <div class="module-title-wrap">
+        <div class="module-title">⭐ Reviews, Reputation & Trust Architecture</div>
+        <div class="module-meta">Module 4 • 6 Lessons • ~40 mins • ZCT Compliance Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status4">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">🏆</span> Lesson 4.1: Why Reviews Matter More Than Price</h3>
+          <p>In Zanzibar's competitive tourism market, a guide with 20 five-star Google reviews can charge $50/person while a guide with no reviews struggles at $20. Reviews are digital proof of the Ministry's goal of "consistent, superior services."</p>
+          <ul>
+            <li><strong>Google Reviews:</strong> Most important for search visibility. One new review per week doubles your discovery rate.</li>
+            <li><strong>TripAdvisor:</strong> Still used by European and American tourists. Claim your "Tour Guide" listing.</li>
+            <li><strong>Instagram/Testimonials:</strong> Screenshots of WhatsApp thank-you messages, reposted as story highlights.</li>
+            <li><strong>WhatsApp broadcast:</strong> Ask past tourists to recommend you to friends. Word-of-mouth is still king—but now it travels through chat.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🙏</span> Lesson 4.2: The Ethical Review Request</h3>
+          <p>Never buy fake reviews. The ZCT monitors guide conduct, and fake reviews violate the Tourism Act's honesty provisions.</p>
+          <ul>
+            <li><strong>Timing:</strong> Ask 2–4 hours after the tour, when excitement is high but reflection has set in</li>
+            <li><strong>Method:</strong> Send a WhatsApp message: "Asante sana for joining me today! If you enjoyed the tour, a short review on Google helps other travelers find trusted Zanzibar guides. Link: [Google Business Profile link]. No pressure at all—safe travels! 🌍"</li>
+            <li><strong>Incentive (ethical):</strong> Offer to send 3 edited tour photos via WhatsApp AFTER they post a review. This is a fair exchange, not a bribe.</li>
+            <li><strong>QR code trick:</strong> Print a small card with a QR code linking directly to your Google review page. Hand it out at the end of the tour.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">💬</span> Lesson 4.3: Responding to Negative Reviews</h3>
+          <p>A single unmanaged bad review can reduce inquiries by 30%. The Ministry's customer service standards apply online:</p>
+          <ul>
+            <li><strong>Respond within 24 hours.</strong> Delay looks like guilt.</li>
+            <li><strong>Acknowledge specifically:</strong> "I understand the tour started 20 minutes late, and the spice farm was crowded."</li>
+            <li><strong>Explain (don't excuse):</strong> "The ferry from Dar caused unexpected traffic. I have now adjusted all morning tour start times by 30 minutes."</li>
+            <li><strong>Offer remedy:</strong> "I would welcome the chance to guide you again on a complimentary Stone Town evening walk."</li>
+            <li><strong>Take detailed conversations offline:</strong> "Please WhatsApp me directly at +255... so I can make this right."</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>ZCT Alignment</strong>
+            <p>The Tourism Act allows the Director to reprimand, suspend, or deregister guides based on complaints. Proactive online reputation management prevents formal complaints from escalating.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🛡️</span> Lesson 4.4: Spotting Fake Reviews & Scams</h3>
+          <p>Protect yourself from competitors and scammers:</p>
+          <ul>
+            <li><strong>Sudden negative reviews:</strong> If you receive 3+ bad reviews in 48 hours from accounts with no other activity, flag them to Google as "conflict of interest."</li>
+            <li><strong>Review extortion:</strong> Some tourists threaten bad reviews unless you refund fully. Screenshot the threat and report to ZCT Tourism Police Unit.</li>
+            <li><strong>Fake positive reviews:</strong> Never ask family members to post reviews. Google's algorithm detects this and penalizes your profile.</li>
+            <li><strong>Competitor sabotage:</strong> If a rival guide posts fake negative reviews, collect evidence (screenshots, account patterns) and file a complaint with ZCT.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📸</span> Lesson 4.5: Testimonials as Social Proof</h3>
+          <p>Convert reviews into marketing assets:</p>
+          <ul>
+            <li><strong>Quote cards:</strong> Use Canva to create simple graphics: tourist quote + their first name + country flag + tour photo</li>
+            <li><strong>Video testimonials:</strong> At the end of a tour, ask: "Would you mind saying 10 seconds about your experience?" Film vertically. These convert better than text.</li>
+            <li><strong>WhatsApp status rotation:</strong> Post one testimonial per day to your WhatsApp status. Tourists in Zanzibar check status updates constantly.</li>
+            <li><strong>Annual report:</strong> At year-end, post: "2025: 147 tours, 312 guests, 43 countries, 4.9★ average. Asante Zanzibar! 🇹🇿"</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🔒</span> Lesson 4.6: Guest Privacy & Digital Consent</h3>
+          <p>The Ministry's code of conduct and the Tourism Act both imply duty of care toward tourists. Digital privacy is part of this:</p>
+          <ul>
+            <li><strong>Photo consent:</strong> Before posting any photo with a tourist's face, ask: "May I share this on my Instagram to show future guests what the tour looks like?"</li>
+            <li><strong>Group tours:</strong> If one person says no, blur their face or choose a different photo</li>
+            <li><strong>Children:</strong> Never post photos of tourist children without written parental consent. This is sensitive in both Zanzibar and international law.</li>
+            <li><strong>Data storage:</strong> Do not share tourist phone numbers or emails with other guides or businesses. This breaches trust and can lead to deregistration.</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Build Your Reputation System</div>
+          <ol>
+            <li>Write your standard review request message (save as WhatsApp Quick Reply)</li>
+            <li>Create a simple QR code linking to your Google review page (free at qr-code-generator.com)</li>
+            <li>Find one past tourist and send them the review request</li>
+            <li>Write a template response for a negative review about "tour started late"</li>
+            <li>Create one Canva testimonial card using a real (or mock) quote</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz4">
+          <h4>🧠 Knowledge Check: Module 4</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 4)">A. Buy 10 fake Google reviews to quickly boost your rating</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 4)">B. Ask tourists for reviews 2–4 hours after the tour with a direct link</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 4)">C. Ignore negative reviews to avoid drawing attention to them</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 4)">D. Share tourist contact details with hotel partners to build relationships</button>
+          <div class="quiz-feedback" id="feedback4"></div>
+        </div>
+
+        <button class="complete-btn" id="btn4" onclick="completeModule(4)">Mark Module 4 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 5 -->
+  <div class="module" id="mod5" data-num="5">
+    <div class="module-header" onclick="toggleModule(5)">
+      <div class="module-title-wrap">
+        <div class="module-title">🧰 Digital Operations & Guest Management</div>
+        <div class="module-meta">Module 5 • 7 Lessons • ~45 mins • Practical Field Toolkit</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status5">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">🗺️</span> Lesson 5.1: Offline Maps for Remote Areas</h3>
+          <p>Many Zanzibar attractions—Pemba forests, remote spice farms, Mnemba Atoll approaches—have weak or no signal. Offline maps prevent lost guests and missed tours:</p>
+          <ul>
+            <li><strong>Google Maps Offline:</strong> Before leaving town, download the map area for your tour region. Tap your profile picture → Offline maps → Select your own map → Download.</li>
+            <li><strong>Maps.me:</strong> Completely free, works offline, shows hiking trails and small paths Google misses. Essential for Kizimkazi and southern Unguja.</li>
+            <li><strong>What to mark:</strong> Meeting points, spice farm entrances, Jozani ticket office, nearest hospital, police station, and your favorite photo spots</li>
+            <li><strong>Share pins:</strong> Send tourists a Google Maps pin 24 hours before the tour. This reduces "Where do we meet?" confusion by 80%.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🌐</span> Lesson 5.2: Translation Tools for Non-English Speakers</h3>
+          <p>Zanzibar's market is diversifying. The Ministry is actively marketing in India, China, GCC, and Europe. You will encounter tourists who speak limited English:</p>
+          <ul>
+            <li><strong>Google Translate (offline):</strong> Download French, German, Italian, Spanish, Russian, Chinese (Simplified), and Arabic packs. All free.</li>
+            <li><strong>Key phrases to pre-translate:</strong> "Welcome to Zanzibar," "This spice is called...," "Please stay on the path," "Photo allowed here," "Bathroom is there," "Emergency contact."</li>
+            <li><strong>Visual aids:</strong> Create a simple photo deck on your phone: spice photos with names in 5 languages, animal photos with facts, map screenshots</li>
+            <li><strong>Voice translation:</strong> Use Google Translate conversation mode for real-time two-way chat with Chinese or Arabic-speaking tourists</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Ministry Context</strong>
+            <p>The Ministry's 2024–2025 outreach targeted India, China, and the GCC. Guides who can communicate basics in Mandarin or Arabic via translation tools will capture this growing market before competitors.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📋</span> Lesson 5.3: Digital Guest Registration & Safety</h3>
+          <p>The Tourism Police Unit conducted 600+ security patrols in 2024–2025. Digital guest records help safety and accountability:</p>
+          <ul>
+            <li><strong>Before the tour:</strong> Collect: Full name, hotel name, WhatsApp number, emergency contact, any allergies or medical conditions, nationality (for language matching)</li>
+            <li><strong>Storage:</strong> Keep in a password-protected note app (e.g., Samsung Notes with lock, or Google Keep with PIN)</li>
+            <li><strong>Share with trusted contact:</strong> Text your brother/sister/spouse: "Tour today with [Name] from [Country]. Meeting at [Location] at [Time]. Back by [Time]." This is basic safety protocol.</li>
+            <li><strong>Incident reporting:</strong> If a tourist is injured, loses property, or behaves inappropriately, document immediately via WhatsApp voice note to yourself (timestamped evidence), then report to Tourism Police if serious.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🔗</span> Lesson 5.4: QR Codes for Efficiency</h3>
+          <p>QR codes reduce language barriers and speed up repetitive tasks:</p>
+          <ul>
+            <li><strong>Your WhatsApp chat:</strong> Generate a QR code that opens your WhatsApp directly. Tourists scan and message instantly.</li>
+            <li><strong>Google review page:</strong> Print on a small card (business card size). Hand out at tour end.</li>
+            <li><strong>Digital itinerary:</strong> Create a simple webpage (or Linktree) with today's tour details. Generate QR code. Tourists scan for real-time updates.</li>
+            <li><strong>Tip jar:</strong> Link QR code to your M-Pesa or NMB QR Pay. Some tourists prefer tipping digitally.</li>
+            <li><strong>Free QR generators:</strong> qr-code-generator.com, qrcode-monkey.com (both work on mobile browsers)</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📶</span> Lesson 5.5: Managing Tours with Low Connectivity</h3>
+          <p>Zanzibar's internet is improving but still unreliable in rural Unguja and Pemba. Prepare for offline mode:</p>
+          <ul>
+            <li><strong>Download everything before leaving:</strong> Maps, translation packs, music for dhow rides, emergency contact lists</li>
+            <li><strong>WhatsApp offline queue:</strong> Type confirmation messages while offline. They auto-send when signal returns.</li>
+            <li><strong>Photo backup:</strong> Set Google Photos to backup only on Wi-Fi. Use hotel Wi-Fi at end of day, not mobile data during tour.</li>
+            <li><strong>Power:</strong> Carry a 10,000mAh power bank (costs ~25,000 TZS). Solar chargers work well for full-day Pemba tours.</li>
+            <li><strong>Airplane mode trick:</strong> Turn on airplane mode during boat rides to Mnemba. This prevents roaming charges for tourists and saves your battery.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🚨</span> Lesson 5.6: Emergency Protocols & Digital Reporting</h3>
+          <p>ZCT and the Ministry require guides to handle emergencies professionally. Digital tools make response faster:</p>
+          <ul>
+            <li><strong>Emergency contacts (save as favorites):</strong> Tourism Police: 114; General Police: 112; Mwanyanya Hospital: +255 24 223 2094; Mnazi Mmoja: +255 24 223 1040; ZCT: +255 24 223 3482</li>
+            <li><strong>WhatsApp location sharing:</strong> If a tourist is injured in a remote area, share your live location with emergency services. This saves 15–30 minutes of explanation.</li>
+            <li><strong>Incident log:</strong> Create a note template: Date/Time, Location (GPS pin), Tourist name, Incident description, Actions taken, Photos/videos attached</li>
+            <li><strong>ZCT reporting:</strong> For serious incidents (theft, harassment, injury), email ZCT with the incident log within 24 hours. This protects your license.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📅</span> Lesson 5.7: Seasonal & Weather Management</h3>
+          <p>Zanzibar has distinct seasons. Digital tools help you manage expectations and cancellations:</p>
+          <ul>
+            <li><strong>Windy season (June–August):</strong> Use Windy.com app to check Mnemba Atoll conditions. Cancel/reschedule dolphin tours if winds exceed 25 knots.</li>
+            <li><strong>Long rains (March–May):</strong> Post proactive WhatsApp status updates: "Rainy season special: Covered Spice Farm tour + hot clove tea. Indoor Stone Town walks available."</li>
+            <li><strong>Ramadan:</strong> If guiding Muslim tourists, use Muslim Pro app to know prayer times. Adjust itineraries respectfully.</li>
+            <li><strong>Tide tables:</strong> Use TidesChart.com or similar for Prison Island, Nakupenda, and seaweed farm visits. Low tide can make some tours impossible.</li>
+          </ul>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Build Your Field Toolkit</div>
+          <ol>
+            <li>Download offline maps for your 3 most common tour areas</li>
+            <li>Install Google Translate and download 3 language packs relevant to your tourist base</li>
+            <li>Create a QR code for your WhatsApp Business and save it to your phone gallery</li>
+            <li>Save all emergency contacts as favorites with clear labels</li>
+            <li>Write a "low connectivity" message template for WhatsApp Quick Replies</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz5">
+          <h4>🧠 Knowledge Check: Module 5</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 5)">A. Download offline maps and translation packs before leaving town</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 5)">B. Rely entirely on mobile data and real-time Google Maps</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 5)">C. Share tourist medical details publicly to warn other guides</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 5)">D. Wait until the end of the week to report incidents to ZCT</button>
+          <div class="quiz-feedback" id="feedback5"></div>
+        </div>
+
+        <button class="complete-btn" id="btn5" onclick="completeModule(5)">Mark Module 5 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 6 -->
+  <div class="module" id="mod6" data-num="6">
+    <div class="module-header" onclick="toggleModule(6)">
+      <div class="module-title-wrap">
+        <div class="module-title">🏛️ Leveraging Government Digital Initiatives</div>
+        <div class="module-meta">Module 6 • 6 Lessons • ~40 mins • Policy & Future Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status6">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">📜</span> Lesson 6.1: Understanding the Digital Cashless Tourism System</h3>
+          <p>In May 2026, Zanzibar launched the <strong>Digital Cashless and Tourism System</strong> for protected areas (Jozani, Mnemba, Chumbe). This affects you directly:</p>
+          <ul>
+            <li><strong>New fee structure:</strong> Marine conservation area entry fees increased from $3 to levels competitive with Seychelles and Mauritius. This means tourists expect professional, digitally fluent guides.</li>
+            <li><strong>Payment methods:</strong> Tourists now pay via mobile money, bank transfer, and credit card at park gates. You must understand these systems to explain them to confused guests.</li>
+            <li><strong>Revenue reinvestment:</strong> 80% of new revenue goes to conservation, community livelihoods, and fisheries management. When you explain this to tourists, you build trust and justify fees.</li>
+            <li><strong>Real-time monitoring:</strong> The system tracks visitor numbers. Use this knowledge: "Today Jozani has 120 visitors, so we should arrive at 8 AM to avoid crowds."</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Guide Opportunity</strong>
+            <p>Guides who understand and can explain the new cashless system to tourists position themselves as informed professionals—not just escorts. This justifies premium pricing.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">💻</span> Lesson 6.2: Online Licensing & ZCT Digital Platforms</h3>
+          <p>The Ministry is rolling out <strong>online licensing</strong> and smart visitor data systems. Stay ahead:</p>
+          <ul>
+            <li><strong>License renewal:</strong> Check zct.go.tz (or relevant ZCT portal) for online renewal options. Upload your documents digitally instead of visiting offices multiple times.</li>
+            <li><strong>Guide registration:</strong> Ensure your details are correct in the ZCT database. Incorrect information can delay license renewal.</li>
+            <li><strong>Eco-certification:</strong> The Ministry is piloting eco-certifications for hotels and tour operators. Guides who complete sustainability training (like this module) may be listed as "certified eco-guides" in future.</li>
+            <li><strong>Visitor exit surveys:</strong> The 2024 Visitor Exit Survey collects data on tourist satisfaction. Guides who receive positive feedback in these surveys may be prioritized for ZCT referrals.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📱</span> Lesson 6.3: The Kizimkazi App Model & Future Tourist Apps</h3>
+          <p>UNDP and the Ministry collaborated on the <strong>Kizimkazi Hiking Loop app</strong>, featuring navigation, safety alerts, cultural insights, and local business visibility. This model will expand:</p>
+          <ul>
+            <li><strong>Register your services:</strong> When Zanzibar launches comprehensive tourist apps, ensure your guide profile is registered. This may become a primary discovery channel.</li>
+            <li><strong>Prepare digital content:</strong> The app model requires photos, GPS coordinates, and short descriptions. Maintain a folder of your best content ready for upload.</li>
+            <li><strong>Women & youth focus:</strong> The Kizimkazi project specifically supports women-led and youth-led businesses. If you fall into these categories, emphasize this in all digital profiles.</li>
+            <li><strong>Komoot integration:</strong> Learn how hiking and walking routes are shared on platforms like Komoot. Your Stone Town or spice farm route could reach millions globally.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📊</span> Lesson 6.4: Using Visitor Data for Itinerary Planning</h3>
+          <p>The Ministry's Tourism Satellite Account (under development with UNECA) will provide better data. As a guide, use available data now:</p>
+          <ul>
+            <li><strong>Arrival trends:</strong> Tourist arrivals grew 15% in 2024 (638,498 to 736,755). January–March and July–September are peak. Adjust pricing and availability accordingly.</li>
+            <li><strong>Market shifts:</strong> The Ministry is marketing in India, China, GCC, and Europe. Learn basic facts about these markets: Chinese tourists often travel in groups; Indian tourists may prefer vegetarian meal options; GCC tourists seek halal-friendly and family-private tours.</li>
+            <li><strong>Domestic tourism:</strong> The Ministry encourages mainland Tanzanian tourism during low season. Create Swahili-first content and TZS-priced packages for this market.</li>
+            <li><strong>Length of stay:</strong> The policy aims to prolong length of stay through cultural and heritage products. Design multi-day digital itineraries that combine Stone Town, spice farms, Jozani, and Pemba.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🎓</span> Lesson 6.5: Continuous Learning & ZATI/VTA Resources</h3>
+          <p>The Ministry and ZCT regularly offer training. Stay connected digitally:</p>
+          <ul>
+            <li><strong>ZATI (Zanzibar Association of Tourism Investors):</strong> Follow their social media for training announcements, market linkages, and networking events</li>
+            <li><strong>VTA Zanzibar:</strong> Check for refresher courses and upskilling programs. Digital communication may soon be part of the standard curriculum.</li>
+            <li><strong>Ministry's Zanzibar Tourism Television Channel:</strong> Watch for policy updates, new regulations, and promotional opportunities</li>
+            <li><strong>International expos:</strong> The Ministry attends ITB Berlin, IFTM Paris, and Asian markets. Follow their posts to understand what Zanzibar is selling globally—then align your niche.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🚀</span> Lesson 6.6: Becoming a Digital Ambassador for Zanzibar</h3>
+          <p>The ultimate goal: you are not just a guide. You are a <strong>digital ambassador</strong> for Zanzibar's tourism brand.</p>
+          <ul>
+            <li><strong>Brand alignment:</strong> The Ministry promotes "The Zanzibar Experience"—authentic, safe, attractive, culturally rich. Every post you make should reinforce this.</li>
+            <li><strong>Leakage reduction:</strong> When you book directly, use local transport, eat at local restaurants with tourists, and buy from village artisans, you keep revenue in Zanzibar. Document this in your content.</li>
+            <li><strong>Community representation:</strong> The policy emphasizes "local communities participation." Tag village cooperatives, women's groups, and youth initiatives in your content.</li>
+            <li><strong>Feedback to policymakers:</strong> If you spot infrastructure gaps (bad road to Jozani, poor signage at Spice Farm, weak signal at Mnemba), document and share with ZCT via their digital channels. Guides are the eyes and ears of tourism.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Your Role</strong>
+            <p>As a VTA-certified guide with Kioo Digital skills, you represent the future of Zanzibar tourism: locally licensed, digitally fluent, culturally grounded, and economically empowered. The Ministry's vision of "low-density, high-value tourism" depends on guides like you.</p>
+          </div>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Connect with the Ecosystem</div>
+          <ol>
+            <li>Visit the ZCT website and note the online licensing or guide registration section</li>
+            <li>Follow ZATI and Ministry of Tourism social media accounts</li>
+            <li>Write one post explaining the new Digital Cashless System to tourists in simple terms</li>
+            <li>Identify one infrastructure gap on your regular route and draft a constructive message to ZCT</li>
+            <li>Set a calendar reminder to check for training opportunities every 3 months</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz6">
+          <h4>🧠 Knowledge Check: Module 6</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 6)">A. Ignore government digital initiatives because they only affect hotels</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 6)">B. Register for online licensing and follow ZCT/ZATI for training updates</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 6)">C. Keep using only cash to avoid learning new payment systems</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 6)">D. Post content that focuses on Zanzibar's problems to attract sympathy tourism</button>
+          <div class="quiz-feedback" id="feedback6"></div>
+        </div>
+
+        <button class="complete-btn" id="btn6" onclick="completeModule(6)">Mark Module 6 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODULE 7 -->
+  <div class="module" id="mod7" data-num="7">
+    <div class="module-header" onclick="toggleModule(7)">
+      <div class="module-title-wrap">
+        <div class="module-title">⚖️ Tax Compliance, Anti-Fraud & Digital Payment Risks</div>
+        <div class="module-meta">Module 7 • 8 Lessons • ~55 mins • ZRA & ZCT Compliance Alignment</div>
+      </div>
+      <div class="module-status">
+        <span class="status-badge" id="status7">Start</span>
+        <div class="chevron">▼</div>
+      </div>
+    </div>
+    <div class="module-body">
+      <div class="module-content">
+        <div class="lesson">
+          <h3><span class="icon">🏛️</span> Lesson 7.1: Understanding ZRA vs TRA — Who Taxes What in Zanzibar</h3>
+          <p>Zanzibar has a <strong>dual tax system</strong>. As a tour guide, you must understand which authority handles which tax:</p>
+          <ul>
+            <li><strong>Zanzibar Revenue Authority (ZRA)</strong> — collects Zanzibar-specific taxes:
+              <ul style="margin-top:0.5rem;">
+                <li>Value Added Tax (VAT) — 15% on taxable services</li>
+                <li>Tour Operation Levy — specific to tour operators and guides</li>
+                <li>Hotel Levy — if you partner with accommodation</li>
+                <li>Infrastructure Tax — for tourism-related services</li>
+                <li>Restaurant Levy — if you include meals in packages</li>
+                <li>Stamp Duty — on contracts and agreements</li>
+                <li>Excise Duty — on specific goods</li>
+              </ul>
+            </li>
+            <li><strong>Tanzania Revenue Authority (TRA)</strong> — collects Union Government taxes:
+              <ul style="margin-top:0.5rem;">
+                <li>Corporate Income Tax — if you register a company</li>
+                <li>Pay-As-You-Earn (PAYE) — if you employ assistants</li>
+                <li>Withholding Tax — on certain payments</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Critical for Guides</strong>
+            <p>Many freelance guides think they are "too small" for ZRA. This is false. ZRA's Tour Operation Levy and presumptive income tax apply even to individual guides with turnover above TZS 50 million/year (approx. $19,000 USD). A guide charging $40/tour doing just 10 tours/week exceeds this threshold in 6 months.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📋</span> Lesson 7.2: ZRA Registration & E-Services for Tour Guides</h3>
+          <p>ZRA provides digital tools that make compliance easier than visiting offices:</p>
+          <ul>
+            <li><strong>ZRA Reference Number (e-Registration):</strong> Apply online at zanrevenue.org. Required documents: Business License from Municipal Council, Certificate of Incorporation (if company), or National ID (if sole proprietor)</li>
+            <li><strong>ZIDRAS — ZRA Taxpayer Portal:</strong> File returns, check balances, download certificates online. Works on mobile browsers.</li>
+            <li><strong>VFMS — Virtual Fiscal Management System:</strong> For electronic invoicing and receipt tracking. Essential if you issue formal receipts to tourists or hotels.</li>
+            <li><strong>ZIDRAS DST — Digital Services Taxation Portal:</strong> If you sell tours through foreign platforms (GetYourGuide, Viator, Klook), they may be required to remit VAT. You must still declare your commission income.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>ZRA Contact</strong>
+            <p>Hotline: 0800712533 | Phone: +255-24-2233041 | Email: zra@zanrevenue.org | Instagram/Facebook: Zanzibar Revenue Authority. ZRA offices are in Zanzibar Town, Wete (Pemba), and Mkoani (Pemba).</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">💰</span> Lesson 7.3: The Rise of Tax Fraud in Zanzibar Tourism</h3>
+          <p>Tax fraud among tour guides and small operators is increasing. ZRA and the Tourism Police are intensifying enforcement. Common fraud schemes include:</p>
+          <ul>
+            <li><strong>Cash-only operations with no receipts:</strong> Accepting only cash (USD or TZS) and not issuing receipts. This makes income invisible to ZRA. With the new Digital Cashless System, this is now easier to detect.</li>
+            <li><strong>Underreporting income:</strong> Declaring only 30–40% of actual earnings while living beyond declared means (new motorbike, expensive phone, rental house).</li>
+            <li><strong>Splitting transactions (smurfing):</strong> Breaking a $500 group booking into 10 separate $50 cash payments to avoid triggering bank reporting thresholds.</li>
+            <li><strong>Falsifying expenses:</strong> Claiming personal costs (phone, motorbike fuel, clothes) as business expenses to reduce taxable income.</li>
+            <li><strong>Operating without a ZRA number:</strong> Guiding tourists while never registering as a taxpayer—this is tax evasion, not just "informal work."</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Real Consequences</strong>
+            <p>ZRA is integrating its tax system with immigration, airports, and seaports to enhance fraud control. A guide who evades tax risks: back-tax demands plus 100% penalties, business license revocation by ZCT, suspension of guide license under Tourism Act 2008, and potential criminal prosecution for tax fraud under Zanzibar Finance Act.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🌐</span> Lesson 7.4: Money Laundering Risks — When Foreigners Use Guides as Channels</h3>
+          <p>The tourism sector globally is flagged by FATF (Financial Action Task Force) as vulnerable to money laundering. In Zanzibar, specific schemes are emerging:</p>
+          <ul>
+            <li><strong>Overpayment scams:</strong> A foreign "tourist" pays you $5,000 for a $50 tour and asks you to return $4,500 in cash to their "friend." The excess is laundered money. You become a money mule.</li>
+            <li><strong>Fake booking companies:</strong> Foreigners register shell tour companies in Zanzibar, use your guide license to appear legitimate, move illicit funds through "tour payments," then dissolve the company.</li>
+            <li><strong>Property-fronting:</strong> A foreigner buys land or property through a local guide's name (nominee arrangement) to avoid ZIPA foreign investment thresholds and tax scrutiny. This is illegal under Zanzibar land and investment laws.</li>
+            <li><strong>Informal money transfer:</strong> Tourists ask you to receive large wire transfers into your account and withdraw cash for them. Even if you keep a "commission," this is structuring and money laundering.</li>
+            <li><strong>Trade-based laundering:</strong> A foreign partner ships goods to Zanzibar labeled as "tour equipment," sells them locally, and funnels cash through tour operations.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Red Flags to Watch For</strong>
+            <p>🚩 Tourists who never ask about the tour but immediately discuss "business partnerships"<br>🚩 Requests to receive money and forward it to third parties<br>🚩 Offers of 20–30% commission just for using your name or account<br>🚩 Foreigners who want to register a company using your ID but you have no real role<br>🚩 Payments from countries under sanctions or with suspicious source descriptions</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">₿</span> Lesson 7.5: Cryptocurrency Payments — High Risk for Guides</h3>
+          <p>Cryptocurrency (Bitcoin, Ethereum, USDT, etc.) is increasingly offered by foreign tourists as payment. This is extremely dangerous for Zanzibar guides:</p>
+          <ul>
+            <li><strong>Unregulated in Tanzania/Zanzibar:</strong> The Bank of Tanzania has warned against crypto. There is no legal framework protecting you. If a tourist sends crypto and disputes the tour, you have zero legal recourse.</li>
+            <li><strong>ZRA cannot track it:</strong> Crypto transactions are pseudonymous. ZRA cannot verify your income, which means you cannot prove tax compliance. This looks like intentional evasion.</li>
+            <li><strong>Money laundering vehicle:</strong> Crypto is the preferred method for moving illicit funds across borders. Accepting crypto makes you a potential suspect in financial crime investigations.</li>
+            <li><strong>Volatility risk:</strong> A tourist pays you $200 in Bitcoin. By the time you convert it, the value may drop to $120. You bear the loss.</li>
+            <li><strong>No consumer protection:</strong> Unlike M-Pesa or bank transfers, crypto wallets can be hacked, transactions are irreversible, and there is no customer service.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Ministry & ZRA Position</strong>
+            <p>The Ministry's Digital Cashless and Tourism System explicitly promotes <strong>M-Pesa, Tigo Pesa, bank transfers, and NMB QR Pay</strong>—all regulated, traceable, and ZRA-integrated. Crypto is the opposite: unregulated, untraceable, and non-compliant. A guide accepting crypto risks being classified as operating outside the formal tax system.</p>
+          </div>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">📊</span> Lesson 7.6: Keeping Clean Digital Records for ZRA</h3>
+          <p>Proper record-keeping is your best defense against tax fraud accusations and your path to formal business growth:</p>
+          <ul>
+            <li><strong>Daily income log (simple notebook or phone notes):</strong> Date, Tourist name/country, Tour type, Amount charged (USD and TZS), Payment method (cash/M-Pesa/bank/QR), Expenses (fuel, park fees, food), Net income</li>
+            <li><strong>Monthly summary:</strong> Total tours, total revenue, total expenses, tax set-aside (recommend 15–20% of net income for ZRA obligations)</li>
+            <li><strong>Receipt discipline:</strong> Issue a receipt for EVERY payment, even cash. Use a simple receipt book from any stationery shop. Write: Date, Amount, Tour description, Your name and ZRA number, "Thank you."</li>
+            <li><strong>Bank account separation:</strong> Open a separate mobile money line or bank account for tour income. Do not mix personal and business funds. This is required for formal tax filing.</li>
+            <li><strong>Digital backup:</strong> Photograph every receipt and save to a Google Drive or phone folder labeled "ZRA 2025/2026." If ZRA audits you, digital records prove compliance instantly.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🤝</span> Lesson 7.7: Working with Foreigners Legally & Safely</h3>
+          <p>Foreign partnerships are common in Zanzibar tourism. Do them correctly:</p>
+          <ul>
+            <li><strong>Written agreements:</strong> Every partnership with a foreigner must be in writing, stamped (Stamp Duty paid to ZRA), and ideally reviewed by a lawyer. Verbal agreements lead to disputes and tax ambiguity.</li>
+            <li><strong>ZIPA registration:</strong> If a foreigner invests in your tour business (even as a silent partner), the investment may need ZIPA approval if it exceeds thresholds. Foreign investment below $2.5M for tourism may still need notification.</li>
+            <li><strong>Declare all income:</strong> If a foreign OTA (Online Travel Agency) pays you commission, declare it. ZRA's Digital Service Tax Regulations require foreign platforms to register, but YOU are still responsible for declaring your share.</li>
+            <li><strong>Know Your Customer (KYC):</strong> Before accepting large bookings from unknown foreigners, ask for: passport copy, hotel name, booking reference, and a verifiable contact. This protects you from fraud and demonstrates due diligence.</li>
+            <li><strong>Refuse suspicious requests:</strong> If a foreigner asks you to sign documents you don't understand, receive money for unclear purposes, or use your ID for registration—say NO. Report to ZCT or Tourism Police if pressured.</li>
+          </ul>
+        </div>
+
+        <div class="lesson">
+          <h3><span class="icon">🛡️</span> Lesson 7.8: Building a Compliant Digital Business Model</h3>
+          <p>The ultimate goal: a tour guide business that is fully formal, digitally transparent, and protected from fraud risks:</p>
+          <ul>
+            <li><strong>Step 1 — Register:</strong> Get a Business License from your Municipal Council (Zanzibar Town, Wete, Mkoani, etc.). Then get a ZRA Reference Number.</li>
+            <li><strong>Step 2 — Bank:</strong> Open a business bank account (NBC, CRDB, NMB, or Peoples Bank of Zanzibar). Use it for all tour income.</li>
+            <li><strong>Step 3 — Digital payments only:</strong> Accept M-Pesa, Tigo Pesa, NMB QR Pay, and bank transfers. Minimize cash. Cash is the enemy of compliance.</li>
+            <li><strong>Step 4 — Receipts:</strong> Issue numbered receipts for every transaction. Use VFMS or a simple receipt book.</li>
+            <li><strong>Step 5 — File returns:</strong> Even if your income is below the VAT threshold, file annual income declarations with ZRA. This builds your compliance history.</li>
+            <li><strong>Step 6 — Audit-ready:</strong> Keep 5 years of records (ZRA requirement). Digital photos of receipts, bank statements, and tour logs satisfy this.</li>
+          </ul>
+          <div class="zanzibar-box">
+            <strong>Benefits of Full Compliance</strong>
+            <p>✅ Eligible for ZCT eco-certification and premium guide status<br>✅ Can bid for government and corporate tour contracts<br>✅ Access to business loans from PBZ, NBC, or TIB<br>✅ Protection from Tourism Police and ZRA enforcement actions<br>✅ Higher trust from international tourists who check credentials<br>✅ Eligible for Ministry training programs and ZATI networking</p>
+          </div>
+        </div>
+
+        <div class="exercise">
+          <div class="exercise-header">📝 Practical Exercise: Build Your Compliance Foundation</div>
+          <ol>
+            <li>Check if you have a ZRA Reference Number. If not, visit zanrevenue.org and start e-Registration.</li>
+            <li>Count your last 30 days of tour income. Calculate if you are near the TZS 50 million annual threshold.</li>
+            <li>Write a simple daily income log template and save it as a note on your phone.</li>
+            <li>Buy a receipt book (or create a simple digital receipt template) and commit to issuing receipts for every tour starting tomorrow.</li>
+            <li>Identify one foreign partnership or payment method in your current operations that feels risky. Write down how you will make it compliant.</li>
+            <li>Save ZRA hotline (0800712533) and Tourism Police (114) in your phone favorites.</li>
+          </ol>
+        </div>
+
+        <div class="quiz" id="quiz7">
+          <h4>🧠 Knowledge Check: Module 7</h4>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 7)">A. Accept cryptocurrency from tourists because it is modern and fast</button>
+          <button class="quiz-option" onclick="checkAnswer(this, true, 7)">B. Use M-Pesa, Tigo Pesa, and NMB QR Pay to keep payments traceable and ZRA-compliant</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 7)">C. Operate cash-only to avoid bank fees and government scrutiny</button>
+          <button class="quiz-option" onclick="checkAnswer(this, false, 7)">D. Let a foreigner use your guide license to register their company for a 20% commission</button>
+          <div class="quiz-feedback" id="feedback7"></div>
+        </div>
+
+        <button class="complete-btn" id="btn7" onclick="completeModule(7)">Mark Module 7 Complete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Certificate Section -->
+  <div class="certificate-section" id="certSection">
+    <h2>🎉 Hongera! Congratulations!</h2>
+    <p>You have completed all 7 modules of Kioo Digital. You now possess the digital competencies to operate as a modern Zanzibar tour guide—aligned with Ministry of Tourism and Heritage standards, ZCT licensing requirements, and the 2026 Digital Cashless Tourism System.</p>
+    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+      <strong>Completed on:</strong> <span id="certDate"></span><br>
+      <strong>Program:</strong> Kioo Digital — Zanzibar Tour Guide Digital Skills<br>
+      <strong>Aligned with:</strong> Ministry of Tourism & Heritage, Zanzibar Commission for Tourism, VTA Standards
+    </p>
+    <a href="#" class="cert-btn" onclick="alert('Certificate download feature coming soon. Screenshot this page as proof of completion.')">📥 Download Certificate</a>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p><strong>Kioo Digital</strong> — A free initiative for Zanzibar's certified tour guides</p>
+  <p>Built in alignment with the Revolutionary Government of Zanzibar's Tourism Policy,<br>
+  Ministry of Tourism and Heritage strategic priorities, and Zanzibar Commission for Tourism standards.</p>
+  <div class="partners">
+    <span class="partner">Ministry of Tourism & Heritage</span>
+    <span class="partner">Zanzibar Commission for Tourism</span>
+    <span class="partner">VTA Zanzibar</span>
+    <span class="partner">ZATI</span>
+  </div>
+  <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.5;">
+    This is an educational resource. It does not replace official ZCT licensing or VTA certification.<br>
+    Always verify current regulations at official government portals.
+  </p>
+</div>
+
+<script>
+  // Theme Toggle
+  function toggleTheme() {
+    const body = document.body;
+    const btn = document.getElementById('themeBtn');
+    if (body.getAttribute('data-theme') === 'dark') {
+      body.setAttribute('data-theme', 'light');
+      btn.textContent = '🌙 Dark';
+      localStorage.setItem('kiooTheme', 'light');
+    } else {
+      body.setAttribute('data-theme', 'dark');
+      btn.textContent = '☀️ Light';
+      localStorage.setItem('kiooTheme', 'dark');
+    }
+  }
+
+  // Load theme
+  const savedTheme = localStorage.getItem('kiooTheme');
+  if (savedTheme === 'dark') {
+    document.body.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').textContent = '☀️ Light';
+  }
+
+  // Module Toggle
+  function toggleModule(id) {
+    const mod = document.getElementById('mod' + id);
+    mod.classList.toggle('open');
+  }
+
+  // Quiz Logic
+  function checkAnswer(btn, isCorrect, moduleId) {
+    const quiz = document.getElementById('quiz' + moduleId);
+    const feedback = document.getElementById('feedback' + moduleId);
+    const options = quiz.querySelectorAll('.quiz-option');
+
+    options.forEach(opt => {
+      opt.style.pointerEvents = 'none';
+      if (opt === btn) {
+        opt.classList.add(isCorrect ? 'correct' : 'wrong');
+      } else if (opt.getAttribute('onclick').includes('true')) {
+        opt.classList.add('correct');
+      }
+    });
+
+    feedback.classList.add('show');
+    feedback.classList.add(isCorrect ? 'correct' : 'wrong');
+    feedback.textContent = isCorrect 
+      ? '✅ Correct! This aligns with Zanzibar tourism standards and digital best practices.'
+      : '❌ Not quite. Review the lesson and try again. The correct answer reinforces official Zanzibar tourism policy.';
+  }
+
+  // Progress Tracking
+  const totalModules = 7;
+  let completedModules = JSON.parse(localStorage.getItem('kiooCompleted') || '[]');
+
+  function updateProgress() {
+    const percent = Math.round((completedModules.length / totalModules) * 100);
+    document.getElementById('progressFill').style.width = percent + '%';
+    document.getElementById('progressText').textContent = percent + '%';
+
+    for (let i = 1; i <= totalModules; i++) {
+      const status = document.getElementById('status' + i);
+      const btn = document.getElementById('btn' + i);
+      if (completedModules.includes(i)) {
+        status.textContent = 'Completed';
+        status.classList.add('completed');
+        btn.textContent = '✓ Module Completed';
+        btn.classList.add('completed');
+      }
+    }
+
+    if (completedModules.length === totalModules) {
+      document.getElementById('certSection').classList.add('show');
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      window.scrollTo({ top: document.getElementById('certSection').offsetTop - 100, behavior: 'smooth' });
+    }
+  }
+
+  function completeModule(id) {
+    if (!completedModules.includes(id)) {
+      completedModules.push(id);
+      localStorage.setItem('kiooCompleted', JSON.stringify(completedModules));
+      updateProgress();
+
+      // Visual feedback
+      const mod = document.getElementById('mod' + id);
+      mod.style.boxShadow = '0 0 0 3px var(--success)';
+      setTimeout(() => {
+        mod.style.boxShadow = '';
+      }, 1000);
+    }
+  }
+
+  // Initialize
+  updateProgress();
+
+  // Reset function (for testing)
+  function resetProgress() {
+    localStorage.removeItem('kiooCompleted');
+    location.reload();
+  }
+</script>
+
+</body>
+</html>
